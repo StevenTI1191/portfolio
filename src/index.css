@@ -1,0 +1,68 @@
+:root {
+  --blue-50:#e6f1fb;--blue-100:#b5d4f4;--blue-200:#85b7eb;--blue-400:#378add;
+  --blue-600:#0272c9;--blue-800:#0c447c;--blue-900:#042c53;
+  --teal-50:#e1f5ee;--teal-100:#9fe1cb;--teal-200:#5dcaa5;
+  --teal-600:#0f6e56;--teal-900:#04342c;
+  --purple-50:#eeedfe;--purple-100:#cecbf6;--purple-200:#afa9ec;
+  --purple-600:#534ab7;--purple-800:#3c3489;--purple-900:#26215c;
+  --amber-50:#faeeda;--amber-100:#fac775;--amber-200:#ef9f27;
+  --amber-600:#854f0b;--amber-900:#412402;
+  --coral-50:#faece7;--coral-100:#f5c4b3;--coral-200:#f0997b;
+  --coral-600:#993c1d;--coral-900:#4a1b0c;
+  --pink-50:#fbeaf0;--pink-100:#f4c0d1;--pink-200:#ed93b1;
+  --pink-600:#993556;--pink-800:#72243e;
+  --green-50:#eaf3de;--green-100:#c0dd97;--green-200:#97c459;
+  --green-600:#3b6d11;--green-900:#173404;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #f8faff;
+  color: #0c1a2e;
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--blue-600);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--blue-400), var(--blue-600));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--blue-800); }
+
+a { text-decoration: none; }
+
+/* Animations */
+@keyframes particleRise {
+  0%   { transform: translateY(0) rotate(0deg);        opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+@keyframes spin        { to { transform: rotate(360deg); } }
+@keyframes blink       { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes pulseGreen  { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.85)} }
+@keyframes fadeUp      { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes glowPulse   { 0%,100%{opacity:.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.06)} }
+@keyframes floatBadge  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes scrollDot   {
+  0%   { transform:translateY(0);  opacity:1; }
+  80%  { transform:translateY(12px); opacity:0; }
+  100% { transform:translateY(0);  opacity:0; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
